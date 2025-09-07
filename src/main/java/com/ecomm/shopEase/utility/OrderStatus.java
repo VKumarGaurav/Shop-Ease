@@ -1,0 +1,6 @@
+package com.ecomm.shopEase.utility;
+
+public enum OrderStatus {
+    PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED, RETURN_REQUESTED, RETURNED, REFUNDED,
+    COMPLETED,PLACED
+}
