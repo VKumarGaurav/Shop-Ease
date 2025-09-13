@@ -1,6 +1,8 @@
 package com.ecomm.shopEase.repository;
 
 import com.ecomm.shopEase.entity.Checkout;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -11,5 +13,9 @@ import java.util.Optional;
 public interface CheckoutRepository extends JpaRepository<Checkout, Long> {
     Optional<Checkout> findByOrderId(Long orderId);
 
+    // Existing
     List<Checkout> findByUserId(Long userId);
+
+    // Add pageable version
+    Page<Checkout> findByUserId(Long userId, Pageable pageable);
 }

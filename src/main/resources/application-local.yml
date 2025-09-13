@@ -1,0 +1,54 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:shop_ease;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: ecomm-local-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+  redis:
+    host: localhost
+    port: 6379
+    password: ""
+
+  mail:
+    host: smtp.mailtrap.io
+    port: 2525
+    username: ${mail.test.username}
+    password: ${mail.test.password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls.enable: true
+
+swagger:
+  enabled: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: DEBUG
+    com.ecomm.shopEase: DEBUG

@@ -1,7 +1,7 @@
 package com.ecomm.shopEase.entity;
 
-import com.ecomm.shopease.utils.PaymentMethod;
-import com.ecomm.shopease.utils.PaymentStatus;
+
+import com.ecomm.shopEase.utility.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.*;
 

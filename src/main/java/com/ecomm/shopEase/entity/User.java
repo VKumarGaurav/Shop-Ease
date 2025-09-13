@@ -1,6 +1,6 @@
 package com.ecomm.shopEase.entity;
 
-import com.ecomm.shopease.utils.UserRole;
+import com.ecomm.shopEase.utility.UserRole;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

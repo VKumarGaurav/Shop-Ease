@@ -1,6 +1,6 @@
 package com.ecomm.shopEase.entity;
 
-import com.ecomm.shopease.utils.ProductCategory;
+import com.ecomm.shopEase.utility.ProductCategory;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;

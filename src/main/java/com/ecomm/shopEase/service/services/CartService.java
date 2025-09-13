@@ -2,6 +2,13 @@ package com.ecomm.shopEase.service.services;
 
 
 import com.ecomm.shopEase.entity.Cart;
+import com.ecomm.shopEase.entity.Checkout;
+import com.ecomm.shopEase.exceptions.exception.ResourceNotFoundException;
+import com.ecomm.shopEase.repository.CartRepository;
+import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface CartService {
 
@@ -40,9 +47,11 @@ public interface CartService {
 
     /**
      * Clears all items from the cart.
+     *
      * @param userId ID of the user
+     * @return
      */
-    void clearCart(Long userId);
+    boolean clearCart(Long userId);
 
     /**
      * Calculates the total value of items in the cart.
@@ -50,5 +59,12 @@ public interface CartService {
      * @return Total cart amount
      */
     Double calculateCartTotal(Long userId);
+
+    /**
+     * Returns paginated list of all carts in the system.
+     */
+    Page<Cart> getAllCartsPaged(Pageable pageable);
+
+    Page<Checkout> getCheckoutsByUserPaged(Long userId, Pageable pageable);
 }
 

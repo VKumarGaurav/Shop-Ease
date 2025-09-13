@@ -1,9 +1,11 @@
 package com.ecomm.shopEase.service.services;
 
 
+import com.ecomm.shopEase.entity.Cart;
 import com.ecomm.shopEase.entity.Checkout;
 import com.ecomm.shopEase.entity.Order;
-
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 import java.util.List;
 
 public interface CheckoutService {
@@ -40,9 +42,11 @@ public interface CheckoutService {
 
     /**
      * Cancels the checkout if user decides not to continue.
+     *
      * @param checkoutId Checkout ID
+     * @return
      */
-    void cancelCheckout(Long checkoutId);
+    boolean cancelCheckout(Long checkoutId);
 
     /**
      * Retrieves a checkout by ID.
@@ -57,5 +61,22 @@ public interface CheckoutService {
      * @return List of Checkouts
      */
     List<Checkout> getCheckoutsByUser(Long userId);
+
+    /**
+     * Retrieves paginated checkouts for a specific user.
+     *
+     * @param userId ID of the user
+     * @param pageable Pagination information
+     * @return Page of Checkout objects
+     */
+    Page<Checkout> getCheckoutsByUserPaged(Long userId, Pageable pageable);
+
+    /**
+     * Retrieves all carts in a paginated format.
+     *
+     * @param pageable Pagination information
+     * @return Page of Cart objects
+     */
+    Page<Cart> getAllCartsPaged(Pageable pageable);
 }
 

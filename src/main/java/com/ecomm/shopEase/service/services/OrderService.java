@@ -1,6 +1,7 @@
 package com.ecomm.shopEase.service.services;
 
 import com.ecomm.shopEase.entity.Order;
+import org.springframework.data.domain.PageRequest;
 
 import java.util.List;
 
@@ -31,7 +32,7 @@ public interface OrderService {
      * Retrieves all orders in the system.
      * @return List of orders
      */
-    List<Order> getAllOrders();
+    List<Order> getAllOrders(PageRequest pageable);
 
     /**
      * Updates the status of an order.
@@ -43,8 +44,10 @@ public interface OrderService {
 
     /**
      * Cancels an order by ID.
+     *
      * @param orderId ID of the order
+     * @return
      */
-    void cancelOrder(Long orderId);
+    boolean cancelOrder(Long orderId);
 }
 

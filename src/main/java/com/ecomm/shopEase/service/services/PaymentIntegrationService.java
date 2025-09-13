@@ -3,6 +3,8 @@ package com.ecomm.shopEase.service.services;
 
 import com.ecomm.shopEase.entity.Payment;
 
+import java.util.List;
+
 /**
  * Service interface for handling external payment gateway integrations.
  */
@@ -36,4 +38,6 @@ public interface PaymentIntegrationService {
      * @return Boolean indicating cancellation success
      */
     boolean cancelPayment(String transactionId);
+
+    List<Payment> getAllPayments();
 }
